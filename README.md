@@ -1,5 +1,7 @@
 # Radio
 
+Development guidance: [AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [BUILD.md](BUILD.md), [CONTRIBUTING.md](CONTRIBUTING.md).
+
 .NET ham radio libraries by Olof Lagerkvist, LTR Data.
 
 The repository currently contains one package, [LTRData.RigCtlConnection](https://www.nuget.org/packages/LTRData.RigCtlConnection), for querying and controlling a radio through a [Hamlib `rigctld` daemon](https://github.com/Hamlib/Hamlib/blob/master/doc/man1/rigctld.1). Its C# namespace is `LTRData.RigCtl`.
@@ -77,3 +79,7 @@ dotnet build RigCtlConnection/RigCtlConnection.csproj -c Debug -f net9.0
 Outputs are placed under `Debug/<framework>/` or `Release/<framework>/`. Release builds also generate NuGet packages; `LocalNuGetPath` controls the package output directory.
 
 Dependencies are `LTRData.Extensions` and `Microsoft.Extensions.Configuration.Abstractions`. The `net48` and `netstandard2.0` builds additionally use `LTRData.DiscUtils.Streams` for compatibility helpers. The root README is included in the package.
+
+## License
+
+Licensed under the [MIT License](LICENSE), as already declared in the NuGet package configuration. Third-party dependencies retain their own license terms.
