@@ -12,7 +12,7 @@ The repository currently contains one package, [LTRData.RigCtlConnection](https:
 dotnet add package LTRData.RigCtlConnection
 ```
 
-The library targets `net48`, `netstandard2.0`, `netstandard2.1`, `net8.0` and `net9.0`. These are the targets in the project file, which overrides the broader list in the shared build properties.
+The library targets `net48`, `netstandard2.0`, `netstandard2.1`, `net10.0` and `net11.0`. These are the targets in the project file, which overrides the broader list in the shared build properties.
 
 Run and configure `rigctld` separately on the computer connected to the radio. This library communicates with it over TCP; it does not open the radio's serial/USB device itself or require native Hamlib in the .NET process. Available commands, modes and levels depend on the Hamlib backend and radio.
 
@@ -70,10 +70,10 @@ The factory keeps a weak reference to the connection. Keep your own reference wh
 
 ## Building
 
-Use an SDK that supports the .NET 9 target, such as the .NET 10 SDK. From the repository root:
+Use a .NET SDK supporting the declared targets, including `net11.0`. From the repository root:
 
 ```sh
-dotnet build RigCtlConnection/RigCtlConnection.csproj -c Debug -f net9.0
+dotnet build RigCtlConnection/RigCtlConnection.csproj -c Debug -f net10.0
 ```
 
 Outputs are placed under `Debug/<framework>/` or `Release/<framework>/`. Release builds also generate NuGet packages; `LocalNuGetPath` controls the package output directory.
